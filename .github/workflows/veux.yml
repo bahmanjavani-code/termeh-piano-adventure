@@ -1,5 +1,9 @@
 name: VEUX kernel compile check
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ci/veux-trial-01']
+    paths: ['.github/workflows/veux.yml']
 permissions:
   contents: read
 jobs:
