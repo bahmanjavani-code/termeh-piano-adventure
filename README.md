@@ -1,133 +1,62 @@
-# 🎹 Termeh Piano — پیانوی ترمه
+# POCO Dual
 
-بازی آموزشی فارسی/انگلیسی اندروید برای تمرین نت‌خوانی کلید سل و فا و آموزش کشش نت‌ها و ریتم. سایت رسمی: [فارسی](https://bahmanjavani-code.github.io/termeh-piano-adventure/) · [English](https://bahmanjavani-code.github.io/termeh-piano-adventure/en/)
+Experimental dual-boot research for the POCO X4 Pro 5G (veux, SM6375). The aim is to preserve HyperOS while investigating a separate iOS environment.
 
-## امکانات نسخه آزمایشی 1.3.24-beta — پایان آماده‌سازی کد، نوبت تست حساب واقعی بازار
+**Status 0.5 · Offline research only.** No working dual boot, device-tested kernel or installer is available. The upstream installation procedure erases Android user data. Do not flash these experiments.
 
-- نت‌خوانی با کلیدهای سل و فا و پیانو/صدای دیجیتال داخلی
-- **تمرین پله‌ای کلید سل:** نسخهٔ آزمایشیِ debug ابتدا فقط نت‌های دو تا سل (۵ نت) می‌آورد. پس از دست‌کم ۳۰ تلاش ثبت‌شده و ۲ پاسخ درستِ بار اول برای هر نت، لا و سی و دو بالا افزوده می‌شوند (۸ نت). پس از تمرین معتبر دست‌کم ۱۱۰ سؤال، ۵ پاسخ درست بار اول برای تک‌تک ۸ نت و دقت ۸۵٪ در ۴۰ سؤال اخیر، نت‌های ر، می، فا، سلِ بالا نیز باز می‌شوند (۱۲ نت). این عددها تنظیمات طراحی‌اند، نه آستانه‌های تأییدشدهٔ علمی.
-- **هیچ نت یادگرفته‌شده‌ای حذف نمی‌شود.** سؤال‌های جدید با انتخاب تطبیقی از تمام نت‌های بازشده (قدیمی و جدید) می‌آیند؛ سؤال بلافاصله عین قبلی نیست.
-- **پایان درس:** نت‌هایی که در آخرین تمرین‌ها خطای بیشتری یا پاسخ درستِ کند داشته‌اند روی حامل درست موسیقی نمایش داده می‌شوند. گزارش از منو هم دیده می‌شود. گزارش برای تشویق به مرور است و کودک را برچسب نمی‌زند.
-- **توسعهٔ Family متوقف شد:** از این نسخه فقط ساخت debug برای بررسی فنیِ درس‌های کامل و یک ساخت Release امضاشدهٔ آزمایشی برای مسیر بازار داریم؛ Release همچنان فقط پنج نت ابتدایی دارد و آمادهٔ فروش نیست.
-- نوار پیشرفت کلید سل/فا اکنون **سه شاخص باریک و رنگی در انتهای صفحه** نشان می‌دهد: آمادگی مرحله (بنفش)، دقت پاسخ اول (سبز)، و سرعت نسبت به هدف تمرین (طلایی). توضیح‌ها فقط با لمس نمایش داده شده و پس از حدود ۷ ثانیه جمع می‌شوند. آمار واقعی تغییر نمی‌کند.
-- پاداش‌های ظاهریِ به‌دست‌آمده، به‌صورت استیکر شفاف روی حاشیه حامل و نشان کوچکی کنار پیانو دیده می‌شوند؛ از قفسهٔ جوایز امکان انتخاب هر نشانِ قبلاً آزادشده وجود دارد. نشان جدید بعد از آزاد شدن خودکار روی پیانو نصب می‌شود.
-- سکه از این نسخه **به‌ازای هر ۴ تمرین تکمیل‌شده یک عدد** است (نه ۵ سکه برای هر جواب). نشان‌های کمیاب علاوه بر سکه به **تعداد مشخصی ستارهٔ تمرین** هم نیاز دارند. سرعت یا اشتباه‌زدن کودک باعث کم شدن جایزه نمی‌شود. موجودی و نشان‌های قدیمی حفظ می‌شوند.
-- **سکه، ستاره و جایزه صرفاً تزئینی‌اند و هیچ تأثیری روی باز شدن مراحل آموزشی یا خرید واقعی ندارند.**
-- **یادآوری روزانهٔ تمرین (اختیاری):** فقط پس از حل معمای بخش والدین و فعال‌سازی با رضایت والدین، اندروید حوالی ساعت ۱۸ به وقت محلی یادآوری می‌کند؛ اگر همان روز یک تمرین کامل شده باشد پیام نمی‌آید. تا روزی یک اعلان، امکان خاموش‌کردن فوری، بدون نام/نمرهٔ کودک، اینترنت یا سرویس پوش. مجوز `POST_NOTIFICATIONS` فقط پس از انتخاب والدین در اندروید ۱۳+ درخواست می‌شود؛ در حالت ذخیرهٔ باتری ساعت ارسال دقیق نیست.
-- تمرین کشش نت‌های گرد، سفید، سیاه و چنگ
-- **وزن‌خوانی و میزان‌سازی:** در بخش ریتم، میزان‌های ۲/۴، ۳/۴، ۴/۴ و ۶/۸ را روی حامل با نت‌های گرد، سفید، سیاه، چنگ، دولاچنگ و سیاه نقطه‌دار پر می‌کنیم. رابطهٔ «چهار سیاه = یک گرد» و تفاوت **۶ چنگ با ۲ ضرب اصلیِ سیاه نقطه‌دار در ۶/۸** به فارسی و انگلیسی توضیح داده می‌شود. پاسخ‌های متفاوتِ درست پذیرفته می‌شوند و میزانِ بیش‌ازحد پر، بدون جریمه ممنوع است. امتیازِ کامل‌کردن هر میزان فقط یک بار ثبت می‌شود.
-- تطبیق منبع‌دارِ دقیق این مفاهیم: [RHYTHM_METER_FOUNDATION_FA.md](RHYTHM_METER_FOUNDATION_FA.md). **این توسعه هنوز در آزمایش debug است**؛ نسخهٔ تجاری پیش از انتشار باید واقعاً تمام محتوا را شامل شود و توسط مدرس موسیقی بازبینی شود.
-- ثبت محلی پیشرفت و جوایز؛ آزمون مستقل ۲۰ سؤالی با معیار قبولی ۱۸ پاسخ درست
-- انتخاب فارسی یا انگلیسی، بازسازی فوری رابط سوالات و کلیدهای پیانو پس از انتخاب زبان، و آزمون خودکار برای جلوگیری از باقی‌ماندن متن فارسی در حالت انگلیسی
-- بخش والدین با پرسش ریاضی متنوع؛ دکمه‌های غیرواقعی حساب و ابزارهای فنی **در ساخت Release مخفی** هستند و فقط در QA نمایش داده می‌شوند
-- در بخش والدین: تهیه پیش‌نویس ایمیل گزارش خطا در برنامه ایمیل گوشی با تأیید و ارسال والدین
-- قیمت پیشنهادی خرید دائمی ۹۹٬۰۰۰ تومان است؛ امکان خرید/بازیابی واقعی هنوز فعال نیست، پس **نمایش دکمه‌ها و قیمت آزمایشی در ساخت Release پنهان** شده است
-- دکمهٔ منوی ☰ در بالای بازی: تغییر زبان، ظاهر روز/شب/خودکار، ورود به بخش والدین و دسترسی به توضیح روش آموزشی، محدودیت‌ها، حریم خصوصی و کپی‌رایت.
-- نام طراح و حقوق محتوای اختصاصی در بخش «دربارهٔ برنامه» نمایش داده می‌شود؛ حقوق اجزای شخص ثالث باید جداگانه بررسی شوند.
-- ارسال پیشنهاد و گزارش خطا فقط بعد از معمای والدین و از طریق پیش‌نویس ایمیل گوشی انجام می‌شود؛ ارسال خودکار وجود ندارد.
-- **اولین اجرای برنامه پس از انتخاب زبان:** متن «سخنی مهم با والدین» با توضیح هدف کمک‌آموزشی، عدم تضمین نتیجه، پیشرفت مرحله‌ای، حریم خصوصی، هزینه‌ها و لینک شرایط استفاده نمایش داده می‌شود. دکمهٔ «متوجه شدم؛ شروع بازی» تا تیک «متن را خواندم» غیرفعال است. تأیید تنها روی همان گوشی، با شمارهٔ بازنگری اطلاعیه ثبت می‌شود و اطلاعات تمرین را تغییر نمی‌دهد. بعد از تغییر مهم اطلاعیه، پذیرش تازه لازم است. بازخوانی از بخش والدین امکان‌پذیر است.
-- متن‌های مخصوص QA / «آزمایشی» و «به‌زودی» باید **پیش از انتشار تجاری** طبق [چک‌لیست انتشار](RELEASE_CHECKLIST.md) بازبینی و با وضعیت واقعی محصول جایگزین شوند. تأیید تیک والدین به معنی معافیت توسعه‌دهنده از مسئولیت‌های قانونی نیست.
-- **ادعای اثبات اثربخشی یا تأیید سازمان‌های جهانی نداریم.** مستند ممیزی: [SCIENTIFIC_EDUCATIONAL_FOUNDATION_FA.md](SCIENTIFIC_EDUCATIONAL_FOUNDATION_FA.md).
-- بررسی نسخه جدید از طریق HTTPS؛ الزام به آپدیت تا زمان داشتن آدرس رسمی منتشرشدهٔ کافه‌بازار **غیرفعال** است
+## Local verification
 
-### نکتهٔ ضروری قبل از آزمایش فروش در بازار — 1.3.24-beta
+Run `python3 -m unittest -v` from the repository root. These tests use fictional disk layouts. The macOS compile check requires a manual Actions run.
 
-- پس از یک خرید واقعی، **بازیابی حق دسترسی باید حتی هنگام توقف موقتِ فروش محصول جدید قابل انجام باشد**؛ دکمهٔ «بازیابی خرید» به وضعیت آماده‌بودن بستهٔ امضاشده و رمزگذاری‌شده وابسته است، نه به نمایشِ قیمت در کاتالوگ.
-- اگر بازار با پاسخ معتبر، لغو خرید یا برگشت وجه را تأیید کند، پیام قدیمی رمزگشایی که از قبل در صف بوده اجازه ندارد درس قفل‌شده را دوباره باز کند؛ قطعی موقت اینترنت به‌تنهایی موجب حذف مالکیت نمی‌شود.
-- در خلاصهٔ ساخت امضاشدهٔ Actions وضعیت **کلید عمومی بازار** و **شناسهٔ عمومی گواهی امضای اصلی** به‌شکل «موجود/ناموجود» مشخص می‌شود؛ نه رمزها و نه کلیدها چاپ نمی‌شوند. AES برای همان ساخت به‌صورت خودکار تولید می‌شود؛ **نیازی به دریافت رمز از کاربر یا کلید جدید در Termux نیست**.
-- ساختی که درخواست پرداخت واقعی دارد، اگر **اثر انگشت گواهی امضای اصلی** از قبل ثبت نشده باشد، متوقف می‌شود. مسیر ساخت عادی همچنان بدون دریافت پول اجرا می‌شود.
-- آیکون پیانو و نتِ بنفشِ تأییدشده در پروژه دست‌نخورده است؛ تغییرش برای رسیدن به پرداخت ضرورتی ندارد.
-- **تست پرداخت واقعی هنوز انجام نشده است**؛ در این مرحله فقط ثبت صحیح کالا و امکان خرید آن از حساب آزمونِ مجاز بازار باید در پیشخان بررسی شود. برای تست هیچ‌کدام از مراحل درسیِ ۱۵۰ سؤالی لازم نیست.
+## Development notes
 
-### آماده‌سازی آزمون کنترل‌شدهٔ پولکی، بدون تست‌های تکراری کودک
+Read-only feasibility audit for POCO X4 Pro 5G 2201116PG, veux, SM6375. Target iOS 16.7.16 build 20H392. Android was observed on slot B with a locked bootloader. Preserve Android and user files.
 
-- مسیر `SIGNED` در هر بار ساخت، در نبود Secret اختیاریِ AES، **خودکار یک کلید ۳۲بایتی تصادفی در CI می‌سازد و درس‌های کلید سل، فا و ریتم را با AES-GCM در همان APK امضاشده جاسازی می‌کند**. بهمن لازم نیست کلید AES دیگری در Termux وارد کند؛ کلید امضای دائمی تغییری نمی‌کند.
-- پیش از **هر درخواست پرداخت واقعی** یک معمای ریاضیِ مستقل در پنجرهٔ بومی اندروید از والدین پرسیده می‌شود. پاسخ اشتباه یا انصراف، بدون بازشدن پنجرهٔ پرداخت و بدون تراکنش است؛ تنها حساب رسمی بازار می‌تواند خرید دائمی را تأیید کند.
-- پوشش زبان فارسی/انگلیسی و هشدار والدین دربارهٔ قیمت رسمی بازار به‌روز شد؛ تأیید متن والدین نسخهٔ ۵ است، بدون پاک‌کردن ستاره‌ها، پاسخ‌ها یا سابقهٔ کودک.
-- آزمون واقعی خرید و برگشت وجه **هنوز انجام نشده**. فعال‌سازی فقط با SKU ثبت‌شدهٔ بازار، کلید عمومی RSA مخزن و تأییدهای صریح و چندمرحله‌ای مالک در ساخت امضاشدهٔ جداگانه ممکن است؛ اجرای عادی و CI هیچ پولی دریافت نمی‌کنند. جزئیات گام‌به‌گام در [BAZAAR_IAP_READINESS_FA.md](BAZAAR_IAP_READINESS_FA.md) است.
+[Reviewed snapshot](https://github.com/NMattyy/IOS-veux/tree/d5171b400c4a0c0adcdb644a5712d0582ea95304)
 
-### آماده‌سازی عملی خرید دائمی بازار (نسخهٔ آزمایشی)
+Run python3 audit.py /path/to/IOS-veux with an extracted source tree. Compare with evidence.json. Null means missing file and an empty list means no exact match. The audit reports line numbers only and always holds deployment. It cannot certify compatibility. Optional sh touch.sh prints accessible input names in Termux. A missing or generic name leaves the touch controller unknown.
 
-- مسیر واقعی خرید غیرمصرفی با Poolakey، بررسی شناسه و قیمتِ زندهٔ کالا از بازار، تأیید مستقل در پنجرهٔ اندروید، و **بازبینی دوبارهٔ خرید امضاشده** پیش از فعال‌کردن درس پیاده‌سازی شده است.
-- درس‌های کامل به‌شکل بستهٔ دادهٔ AES-GCM فقط در زمان ساخت امضاشده از روی منبع آموزشی ساخته می‌شوند؛ در خود JavaScript نسخهٔ رایگان **فقط پنج نت پایه** وجود دارند. بدون تأیید مالکیت به محتوای خریداری‌شده دسترسی داده نمی‌شود.
-- مجوز خرید پس از تأیید بازار در Android Keystore ذخیره می‌شود؛ کاربرِ فایل APK اشتراکی مالکیت حساب و ذخیرهٔ امن گوشی پرداخت‌کننده را ندارد. **این روش جلوی APK دست‌کاری‌شده/مهندسی معکوس را کامل نمی‌گیرد.**
-- **پرداخت واقعی پیش‌فرض همچنان خاموش است.** تا زمانی که توسعه‌دهنده با آگاهی کامل، کلید عمومی RSA بازار، کلید دادهٔ امنِ مخصوص CI و تأییدِ آزمایش پرداختِ واقعی را تنظیم نکند، هیچ دکمهٔ خرید قابل‌استفاده‌ای وجود ندارد. متن و چک‌لیست: [BAZAAR_IAP_READINESS_FA.md](BAZAAR_IAP_READINESS_FA.md).
-- ساخت پیش‌فرض CI فقط آزمون‌های شبیه‌سازی‌شده و ساخت APK یک‌بارمصرف را انجام می‌دهد؛ **نه رسید واقعی، نه پرداخت واقعی و نه مجوز عرضهٔ عمومی**.
+The upstream README targets SG and SR. Its documented installation destroys userdata and replaces boot B. Kernel storage selection is configurable. Log writes follow the chosen volume but the host reader assumes userdata. Review the root builder, log reservation, installer and Android update behavior together. No separate volume or boot picker has been verified. No firmware, installation commands or device modifications are included.
 
-## حریم خصوصی و محدودیت‌ها
+## وضعیت
+نصب متوقف است. پارتیشن مستقل تأیید نشده و فضای آزاد داخل اندروید، پارتیشن جداگانه نیست. وجود کد دو کنترلر لمس به معنی آزمایش موفق هر دو روی مدل پوکو نیست. مرحله بعدی شناسایی کنترلر و بررسی راه‌اندازی بدون تغییر اطلاعات گوشی است.
 
-- تمرین‌های اصلی بدون نیاز به اینترنت انجام می‌شوند. بررسی نسخه جدید به اینترنت و GitHub نیاز دارد.
-- اپلیکیشن مجوز میکروفون، دوربین و موقعیت مکانی ندارد و از این حسگرها استفاده نمی‌کند.
-- پاسخ‌های تمرینی و پیشرفت روی گوشی ذخیره می‌شوند. حذف برنامه/داده‌ها ممکن است آنها را پاک کند.
-- گزارش خطاها به‌طور خودکار به هیچ‌کس ایمیل نمی‌شوند. ارسال ایمیل فقط بعد از بازبینی والدین انجام می‌شود.
-- قابلیت‌های پرداخت کافه‌بازار، خرید درون‌برنامه‌ای، حساب آنلاین، ذخیره ابری، و ارسال هشدار خودکار گزارش خطا **هنوز پیاده‌سازی نشده‌اند**.
-- مدل تجاری مورد تأیید: **دانلود رایگان + خرید دائمیِ یک‌باره**؛ در نسخه بتا، مراحل فعلی برای تست طبق پیشرفت آموزشی قابل دسترسی‌اند. قبل از فروش باید بررسی امنیت و احراز اصالت خرید تکمیل شود.
-- APK آزمایشی را به‌عنوان نسخه تجاری آماده انتشار تلقی نکنید.
+## 0.2 · Offline source experiment
 
-سیاست حریم خصوصی: [فارسی](https://bahmanjavani-code.github.io/termeh-piano-adventure/privacy.html) · [English](https://bahmanjavani-code.github.io/termeh-piano-adventure/en/privacy.html)
+The CIT display string matches the Samsung K6S 38 0C 0A reference in 0013-display.patch. The TP string K6S 38 32 0A does not establish a touch chip ID. Device identifiers are omitted.
 
-## ساخت و آزمایش
+From this directory run python3 check.py /path/to/xnu/patches/0008-storage-and-firmware.patch against the pinned snapshot. With the same argument readonly.py creates a separate review-only.patch and refuses overwrite. Python 3 and Git required. No upstream binaries or phone access required.
 
-1. در تب **Actions** گردش کار [Build Android APK](https://github.com/bahmanjavani-code/termeh-piano-adventure/actions/workflows/android.yml) را اجرا کنید.
-2. مطمئن شوید ساخت و آزمون‌ها **سبز (Success)** هستند.
-3. از بخش Artifacts فایل `Termeh-Piano-APK` را دانلود، از ZIP خارج و `app-debug.apk` را روی گوشی **برای آزمایش** نصب کنید.
-4. برای بازبینی پیش از نصب، APK را به تیم توسعه یا دستیار بدهید. تست ثابت روی کد جای تست واقعی اندروید را نمی‌گیرد.
+The review variant fixes the UFS root lookup to a hypothetical ioslab label and disables writes and persistent logs in this driver. Missing labels should stop lookup. No such partition has been established. A label does not guarantee isolation. The installer, boot shim and other drivers are outside this check. The upstream installer remains destructive. No firmware is included. A writable root is normally required for iOS. Do not deploy this experiment.
 
-تست‌های موجود:
-```sh
-node tests/quality.test.cjs
-# requires Playwright Core and local Chrome/Chromium:
-node tests/browser-smoke.cjs
-```
+آزمایش فقط روی متن سورس انجام شده است. این ابزار پارتیشن نمی‌سازد و روی گوشی اجرا نشده است. نام فرضی ioslab روی گوشی تأیید نشده و نصب نسخه اصلی همچنان اطلاعات اندروید را پاک می‌کند.
 
-## طراحی امنیت نسخه ویژه (فعلاً در مرحله آزمایشی)
+## 0.3 · Offline layout and selection tests
 
-- جمله نامناسب شخصیت شیر با دعوت مهربانانه به ساختن آهنگ عوض شد.
-- ابزار توسعه‌دهندگان برای ساخت بسته دادهٔ **AES-256-GCM** آماده است و آزمون سالم‌بودن رمزگذاری و جلوگیری از دست‌کاری به تست‌های CI اضافه شده.
-- **نسخه آزمایشی دیباگ** برای تست درس‌های پیشرفته را همراه دارد؛ اما **نسخه Release فقط پنج نت مقدماتی کلید سل** را در APK قرار می‌دهد و داده‌های پیشرفتهٔ کلید سل، کلید فا و ریتم در آن وجود ندارند. با وجود این جداسازی، هنوز پرداخت واقعی، بسته رمزنگاری‌شدهٔ خریداری‌شده یا کلید بازگشایی فعال نداریم؛ بنابراین نسخه آمادهٔ فروش نیست.
-- طرح فعلی فروش بدون سرور اجباری: پنج نت رایگان، تأیید امضای خرید Poolakey با RSA عمومی بازار، نگهداری محلی وضعیت خرید در Android Keystore، کارکرد آفلاین و بازیابی خرید از بازار؛ مقاومت در برابر دست‌کاری APK محدود است. تا تکمیل تست‌های خرید، برگشت وجه و درس‌های واقعی، قفل پولی فعال نمی‌شود.
-- طرح کامل و محدودیت‌ها: [SECURE_PREMIUM_DESIGN.md](SECURE_PREMIUM_DESIGN.md).
+Run python3 -m unittest -v in the extracted directory. Test ranges are fictional inclusive block numbers. No device is opened. This model checks a proposed map for overlaps and capacity. It cannot determine whether an existing partition was resized, validate an actual GPT or guarantee preservation of data. A free-space figure from Android is not a partition map.
 
-در نسخه Release، کد بازی هنوز قابل بررسی است؛ درس‌های فعلی در نمونهٔ دیباگ و تاریخچهٔ مخزن عمومی‌اند و راز تجاری به شمار نمی‌آیند. درس‌های خصوصی جدید باید در مخزن یا مخزن‌دادهٔ خصوصی نگهداری شوند. [پیش‌نویس توضیحات فروشگاه](STORE_LISTING_DRAFT.md).
+At the pinned revision, 0008-storage-and-firmware.patch lines 1248–1260 return the first matching partition. Lines 1664–1665 and 1728 reserve a log ring at the end of the selected volume when enabled. The model conservatively leaves 1025 blocks at 4096 bytes each for future writable experiments. The previous review variant still disables writes.
 
+The selector returns strings only. Android is the modeled default after a timeout, missing volume or previous failed trial. Nothing persists across reboots. No physical dual boot, slot edits, firmware or installer are included.
 
-### رفع خطاهای مهم قبل از انتشار — 1.3.21-beta
+وضعیت گوشی واقعی همچنان نامشخص است. در این مرحله فقط نقشه‌های ساختگی بررسی شده‌اند. اعداد آزمون برای استفاده روی گوشی معتبر نیستند. به دلیل نبود نقشه واقعی و تأیید مستقل بودن فضای ذخیره‌سازی، نصب روی گوشی انجام نشده است.
 
-- **رفع فارسی‌ماندن نوشته‌ها در حالت انگلیسی:** مخصوصاً صفحهٔ «Hold the Note» پس از موفقیت و خطای زود/دیر رهاکردن؛ متن دکمهٔ «Next rhythm challenge» و پخش نمونهٔ نیم‌ضرب اکنون کاملاً به زبان انتخاب‌شده است. عبارت اشتباه `1 beats` به `1 beat` اصلاح شد.
-- **اندازه‌گیری واقعی کشش نت:** در بازی نگه‌داشتن کلید، ضرب‌ها بر اساس زمان سپری‌شده (۶۵۰ میلی‌ثانیه در هر ضرب سیاه، با تلورانس کودک‌پسند) محاسبه می‌شوند؛ یک لمس خیلی کوتاه دیگر به‌اشتباه یک ضرب محسوب نمی‌شود. خروج از بخش در حین نگه‌داشتن، صدا و تایمر را قطع می‌کند؛ تمرین حل‌شده سکه یا ستارهٔ تکراری نمی‌دهد.
-- **شناخت اکتاوها:** صفحه‌کلید تمرین به‌جای صرفاً هفت نام «دو، ر، می ...»، شناسهٔ واقعی نت مثل C4، C5 و G3 را نشان می‌دهد؛ نت‌های هم‌نام در اکتاو متفاوت پاسخ یکسان محسوب نمی‌شوند. فقط نت‌های درس فعلی نمایش داده می‌شوند؛ در QA والدین می‌توانند با مرور آزاد همهٔ ۱۲ نت کلید سل و ۱۰ نت کلید فا را ببینند.
-- **یادآور روزانه:** بازکردن دوبارهٔ برنامه برنامهٔ اعلان را به فردای بعد از اجرا عقب نمی‌اندازد؛ متن اعلان مطابق زبان انتخاب‌شدهٔ برنامه کاملاً فارسی یا انگلیسی است.
-- **آزمون خودکار:** آزمون مرورگر در نمای گوشی، متن انگلیسی را بعد از پاسخ درست و اشتباه بررسی می‌کند، زود/دیر رهاکردن و مدت‌های ۱/۲/۴ ضرب را می‌سنجد، تفاوت C4/C5 و C3/C4، تست ۶/۸، قفل والدین، حفظ پیشرفت، و جدا ماندن نسخهٔ QA و رایگان را کنترل می‌کند. این آزمون‌ها جایگزین آزمایش روی سخت‌افزار و بررسی مدرس موسیقی نیستند.
+## 0.4 · Build checks
 
-**مرز تجاری:** نسخهٔ عمومی هنوز فقط پنج نت رایگان دارد. خرید دائمی `termeh_premium_lifetime` به‌شکل واقعی تا زمان اتصال Poolakey و بررسی RSA معتبر، دانلود/رمزگشایی درس‌ها، بازیابی خرید و استرداد وجه فعال **نیست**. تا تکمیل این مراحل هیچ فایل QA را به‌عنوان برنامهٔ پولی کافه‌بازار منتشر نکنید.
+Run sh compile-check.sh /path/to/IOS-veux with Debian cross GCC 14, libgcc ARM64 cross headers and AArch64 binutils. The script compiles seven upstream shim units in temporary storage, checks C object relocations, links an ELF, checks unresolved symbols, prints a digest and removes temporary output. See build-report.txt and repeat.txt. The separate host_test.c console test renders a synthetic panic screen in memory. It does not exercise the phone.
 
-### چگونه بدون طی‌کردن تمام مراحل، کلید فا و کشش‌ها را بررسی کنیم؟
+The Apple xnu-8796.141.3 archive was staged with BearSSL, libpthread and HFS from the pinned upstream commits, using the Python staging sections of the three upstream scripts. All 21 original patches applied sequentially with git apply. Then 0008 was reversed and replaced by the review variant. In bsd/dev/veux_ufs.c lines 668 and 728 confirmed the lab label and disabled writes. This change is in XNU only. It does not protect the shim or the upstream installer.
 
-در ساخت عادی و امضاشدهٔ `release` **همهٔ قفل‌های آموزشی دست‌نخورده‌اند** و هیچ راه میان‌بری برای خریدار نیست. این فایل فقط پنج نت رایگان ابتدایی را دارد و حتی با تمرین زیاد، محتوای کلید فا/ریتم به آن افزوده نمی‌شود تا خرید واقعی بعداً تکمیل شود.
+Linux make dry run reported missing /usr/bin/xcrun. The project's macOS/Xcode kernel build has not run. No device tree was supplied, no boot image was generated and no phone was tested.
 
-برای ارزیابی کل محتوای در دست توسعه، **فقط از خروجی `Build Android APK` در GitHub Actions** فایل `Termeh-Piano-QA-FULL-LESSON-PREVIEW-NOT-FOR-BAZAAR` (حاوی `app-debug.apk`) را دریافت کنید. این اپ با نام «Termeh Piano QA» و شناسهٔ **`com.termeh.piano.qa`** در کنار برنامهٔ اصلی `com.termeh.piano` نصب می‌شود، **نه روی آن**؛ بنابراین سابقه، جوایز و تنظیمات برنامهٔ اصلی پاک یا دست‌کاری نمی‌شوند، ولی اپ QA آمار تمرین مستقلی دارد و برای انجام تست واقعیِ گذر از مراحل معتبر نیست.
+بررسی ساخت واسط بوت موفق بود. فایل‌های این بسته برای بررسی آفلاین هستند. کرنل کامل و منوی انتخاب سیستم‌عامل هنوز آماده نیستند.
 
-در اپ QA زبان را انتخاب کرده و متن والدین را تأیید کنید. از منوی بالای برنامه به **بخش والدین** بروید، سؤال ریاضی را حل کنید و در بخش نارنجی «پیش‌نمایش توسعه‌دهنده» روی «فعال/غیرفعال کردن مرور تمام درس‌ها» بزنید. یک نشانِ واضح «فقط QA» ظاهر می‌شود؛ از این لحظه می‌توانید کلید سل با همهٔ ۱۲ نت، کلید فا و چهار حالت ریتم از جمله **میزان‌سازی ۶/۸** را ببینید. سطحِ واقعی یادگیری و آزمون‌ها با روشن‌کردن این گزینه **تغییر نمی‌کنند**. پس از اجرای دوبارهٔ اپ QA این گزینه خودکار **خاموش** است. برای تست واقعیِ روند آموزشی، این گزینه را خاموش بگذارید.
+## 0.5 · Manual macOS build check
 
-**مهم:** ساخت QA با امضای توسعه (نه کلید دائمی عرضه)، قابل انتشار در بازار یا جایگزین APK امضاشده نیست. فایل QA را در کافه‌بازار منتشر نکنید. در نسخهٔ فروشگاهی هیچ دکمه‌ای برای دورزدن درس‌ها وجود ندارد؛ بررسی کیفیت بازی کودک روی همان برنامهٔ واقعی ادامه پیدا می‌کند. یادآور تمرین روزانه نیز در هر اپ به‌طور مستقل فعال/غیرفعال می‌شود.
+The workflow is .github/workflows/veux.yml. Preserve the hidden .github directory when importing into a dedicated repository. Run VEUX kernel compile check from Actions on the default branch. Review GitHub billing before triggering a macOS run. It has read-only repository access, no push trigger and a 120 minute timeout. It uploads only the build log and digest for three days. Treat logs as private.
 
-## آماده‌سازی انتشار رسمی کافه‌بازار
+prepare.py takes the pinned port checkout and a disposable builder checkout. It changes the builder in place. The source pin, builder pin and kernel target are in the workflow. The review-only storage change is mandatory. A failed numbered patch stops the builder. Eight generic patches already in the builder retain upstream warning behavior.
 
-- `app-debug.apk` برای انتشار رسمی نیست. برای به‌روزرسانی‌های بعدی امضای نسخه Release باید ثابت بماند.
-- گردش کار [Signed release candidate](https://github.com/bahmanjavani-code/termeh-piano-adventure/actions/workflows/release.yml) فقط با کلید امضا که در Secrets گیت‌هاب ذخیره شده باشد اجرا می‌شود. **کلید/رمز را در چت یا مخزن منتشر نکنید.**
-- برای راه‌اندازی امن کلید دائمی روی **گوشی اندروید (Termux)** یا رایانه، راهنمای قدم‌به‌قدم [SIGNING_SETUP_FA.md](SIGNING_SETUP_FA.md) آماده است. تست CI با کلید **موقت و دورریختنی** انجام می‌شود؛ این کلید هرگز برای انتشار رسمی نیست.
-- اسکریپت `tools/check-release-key.sh` گواهی اصلی را با SHA-256 عمومیِ قفل‌شده در Variable مخزن تطبیق می‌دهد تا کلید منتشرشده ناخواسته عوض نشود.
-- اطلاعات فروشگاه، سیاست‌های برنامه کودک، تست روی گوشی، روش درآمدزایی مجاز و تأیید پرداخت باید قبل از عرضه مشخص باشند.
-- اگر خرید ۹۹٬۰۰۰ تومانی قرار است یک‌بار برای کل اپلیکیشن باشد، ابتدا تصمیم بگیرید برنامه به شکل **اپ پولی** منتشر می‌شود یا **اپ رایگان با خرید یک‌باره درون‌برنامه‌ای**؛ اجرای هرکدام فرق می‌کند. قبل از اتصال خرید، قابلیت پولی فعال نخواهد شد.
-- `config/android-update.json` برای محدودکردن نسخه‌های قدیمی وجود دارد؛ **هرگز حداقل نسخه را قبل از انتشار موفق نسخه جدید و لینک سالم افزایش ندهید.**
+Local checks passed on Linux using both source snapshots, Bash syntax checking, 13 layout tests and 9 patch tests. actionlint 1.7.7 was run with macos-15-intel explicitly recognized from GitHub’s runner inventory and ShellCheck disabled. The macOS job has not run. The builder originally targeted Xcode 15. Compatibility with the runner's default Xcode remains unverified.
 
-بستهٔ اجراییِ کوتاه برای بازار: [BAZAAR_LAUNCH_PACKET_FA.md](BAZAAR_LAUNCH_PACKET_FA.md). جزئیات کامل انتشار در [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) و طرح خرید دائمی در [PREMIUM_SETUP.md](PREMIUM_SETUP.md) موجود است.
-
-> توجه: این مخزن صرفاً متعلق به Termeh Piano است و هیچ تغییری در پروژه‌های دیگر انجام نمی‌دهد.
-
-
-### تصمیم قطعی مسیر فروش برای کافه‌بازار (کاندید 1.3.19)
-
-- **دانلود مقدماتی رایگان + خرید دائمیِ یک‌باره داخل برنامه** با شناسهٔ `termeh_premium_lifetime` مسیر اصلی است؛ خرید درون‌برنامه‌ای هنوز در این کاندید **غیرفعال** است، تا کلید عمومی واقعی، درس‌های فروشی، تأیید مالکیت، بازیابی و برگشت وجه در گوشی واقعی بررسی شوند.
-- فایل `release` به‌عمد فقط پنج نت مقدماتی کلید سل را دارد؛ بخش‌های پیشرفته فقط در ساخت `debug` برای بررسی توسعه دیده می‌شوند. بنابراین اشتراک‌گذاری APK رایگان به هیچ فردی درس پولی نمی‌دهد؛ با این حال هیچ راهکار آفلاینی تضمین جلوگیری کامل از APK دست‌کاری‌شده نمی‌دهد.
-- نسخهٔ 1.3.18 پولیِ قبل از دانلود **کنار گذاشته شد**؛ بازگشت به مسیر رایگان+خرید دائمی نباید هیچ پیشرفت ذخیره‌شده‌ای را پاک کند.
+این نسخه فقط برای آزمون ساخت است. خروجی آن گزارش و اثرانگشت فایل کرنل است. هیچ فایل قابل فلش تولید یا منتشر نشده است.

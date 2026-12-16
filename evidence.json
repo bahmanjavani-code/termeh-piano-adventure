@@ -1,0 +1,61 @@
+{
+  "device": "2201116PG",
+  "slot_at_observation": "b",
+  "decision": "HOLD",
+  "evidence": {
+    "model_in_readme": {
+      "file": "README.md",
+      "lines": []
+    },
+    "android_data_target": {
+      "file": "README.md",
+      "lines": [
+        167,
+        180,
+        235
+      ]
+    },
+    "current_boot_target": {
+      "file": "README.md",
+      "lines": [
+        189
+      ]
+    },
+    "default_root": {
+      "file": "xnu/patches/0008-storage-and-firmware.patch",
+      "lines": [
+        1558
+      ]
+    },
+    "root_selector": {
+      "file": "xnu/patches/0008-storage-and-firmware.patch",
+      "lines": [
+        1567
+      ]
+    },
+    "log_relative_to_root": {
+      "file": "xnu/patches/0008-storage-and-firmware.patch",
+      "lines": [
+        1728
+      ]
+    },
+    "reader_fixed_data": {
+      "file": "tools/veux-log-pull.sh",
+      "lines": [
+        25
+      ]
+    },
+    "goodix_code": {
+      "file": "xnu/patches/0012-input.patch",
+      "lines": [
+        244
+      ]
+    },
+    "fts_code": {
+      "file": "xnu/patches/0012-input.patch",
+      "lines": [
+        245
+      ]
+    }
+  }
+}

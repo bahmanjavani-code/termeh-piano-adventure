@@ -1,0 +1,59 @@
+name: VEUX kernel compile check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-15-intel
+    timeout-minutes: 120
+    env:
+      MACHINE_CONFIG: VEUX
+      MACOS_VERSION: '13.5'
+      ARCH_CONFIG: ARM64
+      KERNEL_CONFIG: DEVELOPMENT
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check Apple tools
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcrun --find iig
+          xcrun --sdk macosx --show-sdk-path
+          brew install jq gum bash cmake ninja xcodes
+      - name: Prepare pinned source
+        run: |
+          set -euo pipefail
+          fetch_source() {
+            git init -q "$1"
+            git -C "$1" fetch -q --depth 1 "https://github.com/$2.git" "$3"
+            git -C "$1" checkout -q FETCH_HEAD
+            test "$(git -C "$1" rev-parse HEAD)" = "$3"
+          }
+          fetch_source port NMattyy/IOS-veux d5171b400c4a0c0adcdb644a5712d0582ea95304
+          fetch_source dxb blacktop/darwin-xnu-build 663906528d1cd5ea8fde7de6f16de73db9511549
+          python3 -m unittest -v
+          python3 check.py port/xnu/patches/0008-storage-and-firmware.patch
+          python3 prepare.py port dxb
+          bash -n dxb/build.sh
+      - name: Compile and verify
+        working-directory: dxb
+        run: |
+          set -euo pipefail
+          "$(brew --prefix bash)/bin/bash" build.sh 2>&1 | tee ../build.log
+          grep -F 'su.writable = false;' xnu/bsd/dev/veux_ufs.c
+          grep -F 'want[] = "ioslab"' xnu/bsd/dev/veux_ufs.c
+          kernel=build/xnu.obj/kernel.development.veux
+          test -s "$kernel"
+          file "$kernel" | grep -i arm64
+          shasum -a 256 "$kernel" | tee ../digest.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compile-report
+          path: |
+            build.log
+            digest.txt
+          if-no-files-found: warn
+          retention-days: 3

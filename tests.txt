@@ -1,0 +1,18 @@
+test_duplicate (test_layout.Layout.test_duplicate) ... ok
+test_end (test_layout.Layout.test_end) ... ok
+test_exact_capacity (test_layout.Layout.test_exact_capacity) ... ok
+test_failure (test_layout.Layout.test_failure) ... ok
+test_label (test_layout.Layout.test_label) ... ok
+test_missing (test_layout.Layout.test_missing) ... ok
+test_overlap (test_layout.Layout.test_overlap) ... ok
+test_partial (test_layout.Layout.test_partial) ... ok
+test_reversed (test_layout.Layout.test_reversed) ... ok
+test_short (test_layout.Layout.test_short) ... ok
+test_timeout (test_layout.Layout.test_timeout) ... ok
+test_trial (test_layout.Layout.test_trial) ... ok
+test_unsafe (test_layout.Layout.test_unsafe) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.000s
+
+OK
