@@ -1,4 +1,4 @@
-name: VEUX QEMU MMU smoke test
+name: VEUX QEMU root mount
 on:
   workflow_dispatch:
   push:
@@ -8,7 +8,23 @@ permissions:
   contents: read
   actions: read
 jobs:
+  volume:
+    runs-on: macos-15
+    timeout-minutes: 6
+    steps:
+      - name: Create empty HFS+ guest fixture
+        run: |
+          set -eu
+          hdiutil create -size 16m -layout NONE -fs HFS+ -volname VEUXROOT test.dmg
+          dd if=test.dmg of=root.img bs=1048576 count=16
+          shasum -a 256 root.img
+      - uses: actions/upload-artifact@v4
+        with:
+          name: empty-hfs
+          path: root.img
+          retention-days: 3
   check:
+    needs: volume
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -38,10 +54,13 @@ jobs:
           python3 -m venv env
           env/bin/pip install --only-binary=:all: unicorn==2.1.4
           qemu-system-aarch64 --version
-      - name: Check QEMU GICv3 read and kernel bootstrap thread entry
+      - uses: actions/download-artifact@v4
+        with:
+          name: empty-hfs
+      - name: Trace IOKit and verify the root mount return code
         run: |
           set -eo pipefail
-          env/bin/python -u mmu_probe.py review.zip port/tools 2>&1 | tee report.txt
+          env/bin/python -u mmu_probe.py review.zip port/tools root.img 2>&1 | tee report.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
