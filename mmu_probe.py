@@ -24,6 +24,42 @@ def walk(tables, addr):
     return (item & 0xfffffe000000) | (addr & 0x1ffffff)
 
 
+def diagnostic():
+    # Addresses tied to the exact Mach-O digest checked by entry_probe.
+    milestones = {
+        "PE_init_platform": 0xfffffe0007ac8fd8,
+        "kernel_startup_initialize_upto": 0xfffffe0007afedd0,
+        "arm_vm_init": 0xfffffe000749bf34,
+        "pmap_bootstrap": 0xfffffe00074821a0,
+        "machine_startup": 0xfffffe00074a8344,
+        "kernel_bootstrap": 0xfffffe000737df40,
+    }
+    script = "delete breakpoints\n"
+    for name, addr in milestones.items():
+        script += f'hbreak *{addr:#x}\ncommands\nsilent\nprintf "REACHED {name}\\n"\ndisable $_hit_bpnum\ncontinue\nend\n'
+    script += """hbreak *0xfffffe0007af4f80
+hbreak *0xfffffe0007af4fd0
+hbreak *0xfffffe00074a0200
+hbreak *0xfffffe00074a0000
+hbreak *0xfffffe0007aff06c
+continue
+printf "STOP pc=%#lx lr=%#lx sp=%#lx\\n", $pc, $x30, $sp
+info registers x0 x1 x2 x3 x4 x5 x6 x7 x29
+x/5i $pc
+python
+for line in gdb.execute("info all-registers", to_string=True).splitlines():
+    if line.startswith(("ESR_EL1 ", "ELR_EL1 ", "FAR_EL1 ", "VBAR_EL1 ", "TTBR1_EL1 ")):
+        print(line)
+end
+if $pc == 0xfffffe0007af4f80
+  x/s $x0
+  x/8gx $sp
+end
+x/6i $x30-12
+"""
+    return script
+
+
 def check(memory, base, entry, args):
     virt, = struct.unpack_from("<Q", memory, args-base+8)
     offset = virt - base
@@ -60,12 +96,13 @@ end
 printf "Virtual PC = 0x%lx SP = 0x%lx boot args = 0x%lx\\n", $pc, $sp, $x19
 dump binary memory saved $sp+0x80 $sp+0xc0
 dump binary memory args $x19 $x19+736
+{diagnostic()}
 disconnect
 quit
 """
         (folder/"cmd").write_text(script)
         proc = subprocess.Popen(["qemu-system-aarch64","-machine","virt","-cpu","max",
-              "-accel","tcg","-m","4096M","-smp","1","-nodefaults","-display","none",
+              "-accel","tcg","-m","7168M","-smp","1","-nodefaults","-display","none",
               "-nic","none","-S","-gdb","unix:stub.sock,server=on,wait=off",
               "-device",f"loader,file=ram,addr={base:#x},force-raw=on"], cwd=tmp)
         try:
@@ -74,7 +111,7 @@ quit
                     break
                 time.sleep(0.05)
             subprocess.run(["gdb-multiarch","-nx","-batch","-x","cmd"], cwd=tmp,
-                           check=True, timeout=35)
+                           check=True, timeout=45)
         finally:
             if proc.poll() is None:
                 proc.kill()
