@@ -53,6 +53,8 @@ def main(review, tools, disk, output):
     recovered = blob[start:start + stored]
     if memory_size != span or recovered != volume:
         raise ValueError("Recovered disk differs from original")
+    from loader_probe import verify
+    recovered = verify(Path(tools).resolve().parent / "shim/loader.c", blob, volume, address)
     with open(output, "xb") as dest:
         dest.write(recovered)
     print("Volume bytes", size, "payload bytes", len(blob))
