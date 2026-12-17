@@ -35,7 +35,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install ARM64 emulator
-        run: python3 -m pip install --only-binary=:all: unicorn==2.1.4
+        run: |
+          python3 -m pip install --only-binary=:all: unicorn==2.1.4
       - name: Trace bounded XNU entry and remount simulated RAM disk
         run: |
           set -euo pipefail
