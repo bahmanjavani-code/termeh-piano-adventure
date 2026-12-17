@@ -1,0 +1,57 @@
+name: VEUX offline HFS round trip
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ci/veux-trial-01']
+    paths: ['.github/workflows/hfs-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50019983971
+          name: veux-kernel-review
+          path: review
+      - name: Prepare pinned tools and kernel
+        run: |
+          set -euo pipefail
+          revision=d5171b400c4a0c0adcdb644a5712d0582ea95304
+          git init -q port
+          git -C port fetch -q --depth 1 https://github.com/NMattyy/IOS-veux.git "$revision"
+          git -C port checkout -q FETCH_HEAD
+          test "$(git -C port rev-parse HEAD)" = "$revision"
+          grep -Fx 0286e5942fff478784bc10608a6f0afbd525c8cc review/provenance.txt
+          zip -j review.zip review/SHA256SUMS review/kernel.development.veux
+      - name: Verify files after RAM disk extraction
+        run: |
+          set -euo pipefail
+          mkdir sample mounted
+          echo "Offline VEUX filesystem test" > sample/message.txt
+          head -c 65537 /dev/urandom > sample/binary.dat
+          hdiutil create -size 8m -layout NONE -fs HFS+ -volname VEUXTEST -format UDRW test.dmg
+          mountpoint="$PWD/mounted"
+          hdiutil attach -nobrowse -mountpoint "$mountpoint" test.dmg
+          trap 'hdiutil detach "$mountpoint" || true' EXIT
+          cp sample/* "$mountpoint/"
+          hdiutil detach "$mountpoint"
+          python3 hfs_probe.py review.zip port/tools test.dmg recovered.img | tee report.txt
+          hdiutil attach -readonly -nobrowse -imagekey diskimage-class=CRawDiskImage -mountpoint "$mountpoint" recovered.img
+          cmp sample/message.txt mounted/message.txt
+          cmp sample/binary.dat mounted/binary.dat
+          hdiutil detach "$mountpoint"
+          trap - EXIT
+          echo "Read-only HFS+ remount and both file comparisons passed" >> report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hfs-roundtrip-report
+          path: report.txt
+          if-no-files-found: error
