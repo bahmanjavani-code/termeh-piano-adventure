@@ -31,7 +31,7 @@ jobs:
           test "$(git -C port rev-parse HEAD)" = "$revision"
           grep -Fx 0286e5942fff478784bc10608a6f0afbd525c8cc review/provenance.txt
           zip -j review.zip review/SHA256SUMS review/kernel.development.veux
-      - name: Check host loader handoff and remount RAM disk from simulated memory
+      - name: Check loader with synthetic initrd placement and remount RAM disk from simulated memory
         run: |
           set -euo pipefail
           mkdir sample mounted
