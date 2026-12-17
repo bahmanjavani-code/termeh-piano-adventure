@@ -38,7 +38,7 @@ jobs:
           python3 -m venv env
           env/bin/pip install --only-binary=:all: unicorn==2.1.4
           qemu-system-aarch64 --version
-      - name: Trace startup through kernel bootstrap or first synchronous fault or panic
+      - name: Check QEMU GICv3 read and kernel bootstrap thread entry
         run: |
           set -eo pipefail
           env/bin/python -u mmu_probe.py review.zip port/tools 2>&1 | tee report.txt
