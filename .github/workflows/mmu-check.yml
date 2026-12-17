@@ -1,0 +1,50 @@
+name: VEUX QEMU MMU smoke test
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ci/veux-trial-01']
+    paths: ['.github/workflows/mmu-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50019983971
+          name: veux-kernel-review
+          path: review
+      - name: Prepare pinned tools and kernel
+        run: |
+          set -euo pipefail
+          revision=d5171b400c4a0c0adcdb644a5712d0582ea95304
+          git init -q port
+          git -C port fetch -q --depth 1 https://github.com/NMattyy/IOS-veux.git "$revision"
+          git -C port checkout -q FETCH_HEAD
+          test "$(git -C port rev-parse HEAD)" = "$revision"
+          grep -Fx 0286e5942fff478784bc10608a6f0afbd525c8cc review/provenance.txt
+          zip -j review.zip review/SHA256SUMS review/kernel.development.veux
+      - name: Install emulators and debugger
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends qemu-system-arm gdb-multiarch
+          python3 -m venv env
+          env/bin/pip install --only-binary=:all: unicorn==2.1.4
+          qemu-system-aarch64 --version
+      - name: Check XNU virtual entry and bootstrap mappings
+        run: |
+          set -eo pipefail
+          env/bin/python -u mmu_probe.py review.zip port/tools 2>&1 | tee report.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mmu-report
+          path: report.txt
+          retention-days: 7
