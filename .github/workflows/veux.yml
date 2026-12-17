@@ -26,10 +26,10 @@ jobs:
           xcrun --find iig
           xcrun --sdk macosx --show-sdk-path
           brew install jq gum bash cmake ninja
-          if ! xcodes --version; then
+          if ! command -v xcodes; then
             brew install xcodes
-            xcodes --version
           fi
+          command -v xcodes
       - name: Prepare pinned source
         run: |
           set -euo pipefail
