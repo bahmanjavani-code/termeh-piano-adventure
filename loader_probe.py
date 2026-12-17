@@ -80,7 +80,7 @@ def instrument(path):
     return source + WRAPPER
 
 
-def verify(path, blob, volume, address, kernel=None):
+def verify(path, blob, volume, address, kernel=None, after_entry=None):
     check_layout(blob, volume, address)
     va, entry, off, length, end, pa, capacity = struct.unpack_from("<7Q", blob, 16)
     tree = end - va
@@ -124,4 +124,6 @@ def verify(path, blob, volume, address, kernel=None):
     if kernel is not None:
         import entry_probe
         entry_probe.run(kernel, mem.raw, pa, result[0], result[1])
+    if after_entry is not None:
+        after_entry(mem.raw, pa, result[0], result[1])
     return disk
