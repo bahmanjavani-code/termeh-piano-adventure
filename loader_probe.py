@@ -80,7 +80,7 @@ def instrument(path):
     return source + WRAPPER
 
 
-def verify(path, blob, volume, address):
+def verify(path, blob, volume, address, kernel=None):
     check_layout(blob, volume, address)
     va, entry, off, length, end, pa, capacity = struct.unpack_from("<7Q", blob, 16)
     tree = end - va
@@ -120,5 +120,8 @@ def verify(path, blob, volume, address):
     if disk != volume:
         raise ValueError("RAM disk mismatch in simulated memory")
     print(f"PASS: {count} segments, zero fill, ADT, boot args, RAM disk, entry {result[0]:#x}")
-    print("Host shim with simulated memory and initrd, stopped before XNU.")
+    print("Host shim with simulated memory and initrd, native jump intercepted.")
+    if kernel is not None:
+        import entry_probe
+        entry_probe.run(kernel, mem.raw, pa, result[0], result[1])
     return disk
