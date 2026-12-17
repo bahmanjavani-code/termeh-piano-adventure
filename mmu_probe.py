@@ -30,6 +30,8 @@ def diagnostic():
         "PE_init_platform": 0xfffffe0007ac8fd8,
         "kernel_startup_initialize_upto": 0xfffffe0007afedd0,
         "arm_vm_init": 0xfffffe000749bf34,
+        "pe_init_fiq": 0xfffffe0007ac795c,
+        "GICR_read_completed": 0xfffffe0007ac7aac,
         "pmap_bootstrap": 0xfffffe00074821a0,
         "machine_startup": 0xfffffe00074a8344,
         "kernel_bootstrap": 0xfffffe000737df40,
@@ -55,7 +57,12 @@ if $pc == 0xfffffe0007af4f80
   x/s $x0
   x/8gx $sp
 end
-x/6i $x30-12
+if $pc == 0xfffffe0007aff06c
+  printf "REACHED kernel_bootstrap_thread\\n"
+else
+  x/6i $x30-12
+  quit 5
+end
 """
     return script
 
@@ -101,7 +108,7 @@ disconnect
 quit
 """
         (folder/"cmd").write_text(script)
-        proc = subprocess.Popen(["qemu-system-aarch64","-machine","virt","-cpu","max",
+        proc = subprocess.Popen(["qemu-system-aarch64","-machine","virt,gic-version=3","-cpu","cortex-a76",
               "-accel","tcg","-m","7168M","-smp","1","-nodefaults","-display","none",
               "-nic","none","-S","-gdb","unix:stub.sock,server=on,wait=off",
               "-device",f"loader,file=ram,addr={base:#x},force-raw=on"], cwd=tmp)
@@ -134,6 +141,6 @@ quit
 
 
 if __name__ == "__main__":
-    data, blob, marker, address = ram_probe.main(*sys.argv[1:])
+    data, blob, marker, address = ram_probe.main(*sys.argv[1:], qemu=True)
     loader_probe.verify(Path(sys.argv[2]).resolve().parent/"shim/loader.c",
                         blob, marker, address, data, after_entry=check)
