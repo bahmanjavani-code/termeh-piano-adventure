@@ -9,6 +9,43 @@ import sys
 import tempfile
 import zipfile
 
+
+def check_layout(blob, marker, address):
+    """Model loader.c offsets without reading or writing device memory."""
+    magic, version, count = struct.unpack_from("<8sII", blob)
+    if magic != b"VEUXXNU\0" or version != 1 or not count:
+        raise ValueError("Invalid shim header")
+    base, entry, tree, size, end, physical, capacity = struct.unpack_from("<7Q", blob, 16)
+    table_end = 0x2A8 + count * 32
+    if table_end > len(blob) or tree % 8 or tree < table_end or tree + size > len(blob):
+        raise ValueError("Invalid segment table or device tree")
+    tree_address = physical + end - base
+    args = (tree_address + size + 16383) & ~16383
+    if not size or end < base or args + 16384 > physical + capacity:
+        raise ValueError("Device tree or boot arguments exceed declared memory")
+
+    ranges = []
+    has_entry = False
+    has_marker = False
+    for index in range(count):
+        va, span, offset, length = struct.unpack_from("<4Q", blob, 0x2A8 + index * 32)
+        rounded = (length + 7) & ~7
+        if va < base or va + span > end or va % 8 or rounded > span:
+            raise ValueError("Invalid segment destination")
+        if length and (offset < table_end or offset % 8 or offset + rounded > len(blob)):
+            raise ValueError("Invalid segment source")
+        if any(va < stop and start < va + span for start, stop in ranges):
+            raise ValueError("Overlapping segment destinations")
+        ranges.append((va, va + span))
+        if physical + va - base == address:
+            has_marker = blob[offset:offset + length] == marker
+        elif va <= entry < va + length:
+            has_entry = True
+    if not has_entry or not has_marker:
+        raise ValueError("Missing file-backed kernel entry or RAM disk")
+    print(f"{count} segments, entry PA {physical + entry - base:#x}, boot args {args:#x}")
+
+
 def main(archive, tools):
     sys.path.insert(0, str(Path(tools).resolve()))
     import adt
@@ -41,6 +78,7 @@ def main(archive, tools):
         raise ValueError("Unexpected RAMDisk mapping")
     if blob.count(marker) != 1 or blob[0x48:0x4f] != b"rd=md0\0":
         raise ValueError("Payload marker or boot argument mismatch")
+    check_layout(blob, marker, address)
     print(f"Offline payload {len(blob)} bytes, marker {length} bytes at {address:#x}")
 
 
