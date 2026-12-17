@@ -22,6 +22,15 @@ jobs:
       - name: Check Apple tools
         run: |
           set -euo pipefail
+          # Try an earlier generator with the older XNU DriverKit headers.
+          for app in /Applications/Xcode_{15.4,16.0,16.1,16.2,16.3}.app; do
+            export DEVELOPER_DIR="$app/Contents/Developer"
+            if [[ -d "$DEVELOPER_DIR" ]] && xcrun --find iig && xcrun --sdk macosx --show-sdk-path; then
+              echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+              break
+            fi
+          done
+          ls -d /Applications/Xcode*.app
           xcodebuild -version
           xcrun --find iig
           xcrun --sdk macosx --show-sdk-path
