@@ -80,6 +80,7 @@ def main(archive, tools):
         raise ValueError("Payload marker or boot argument mismatch")
     check_layout(blob, marker, address)
     print(f"Offline payload {len(blob)} bytes, marker {length} bytes at {address:#x}")
+    return data, blob, marker, address
 
 
 if __name__ == "__main__":
