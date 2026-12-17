@@ -37,7 +37,7 @@ jobs:
           mkdir sample mounted
           echo "Offline VEUX filesystem test" > sample/message.txt
           head -c 65537 /dev/urandom > sample/binary.dat
-          hdiutil create -size 8m -layout NONE -fs HFS+ -volname VEUXTEST -format UDRW test.dmg
+          hdiutil create -size 8m -layout NONE -fs HFS+ -volname VEUXTEST test.dmg
           mountpoint="$PWD/mounted"
           hdiutil attach -nobrowse -mountpoint "$mountpoint" test.dmg
           trap 'hdiutil detach "$mountpoint" || true' EXIT
