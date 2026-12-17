@@ -74,7 +74,9 @@ jobs:
           mkdir "$out"
           cp "$kernel" "$out/"
           cd "$out"
-          xcrun lipo -verify_arch arm64 "$kernel"
+          exec > "$GITHUB_WORKSPACE/inspection.log" 2>&1
+          set -x
+          xcrun lipo "$kernel" -verify_arch arm64
           xcrun otool -arch arm64 -hv "$kernel" > header.txt
           xcrun otool -arch arm64 -l "$kernel" > load-commands.txt
           grep -Eq 'LC_(UNIXTHREAD|MAIN|THREAD)' load-commands.txt
@@ -101,5 +103,7 @@ jobs:
           path: |
             build.log
             digest.txt
+            inspection.log
+            veux-review/*.txt
           if-no-files-found: warn
           retention-days: 3
