@@ -37,6 +37,7 @@ def diagnostic():
         "kernel_bootstrap_thread": 0xfffffe0007aff06c,
         "PE_init_iokit": 0xfffffe0007ac8bc8,
         "StartIOKitMatching": 0xfffffe00079ef3ac,
+        "skmem_first_store_completed": 0xfffffe00076972a4,
         "bsd_init": 0xfffffe00077aff44,
         "IOKitBSDInit": 0xfffffe0007a83304,
         "IOFindBSDRoot": 0xfffffe0007a84200,
@@ -52,8 +53,6 @@ def diagnostic():
         script += f'hbreak *{addr:#x}\ncommands\nsilent\nprintf "REACHED {name}\\n"\ndisable $_hit_bpnum\ncontinue\nend\n'
     script += """hbreak *0xfffffe0007af4f80
 hbreak *0xfffffe0007af4fd0
-hbreak *0xfffffe00074a0200
-hbreak *0xfffffe00074a0000
 hbreak *0xfffffe00077b0538
 continue
 printf "STOP pc=%#lx lr=%#lx sp=%#lx\\n", $pc, $x30, $sp
