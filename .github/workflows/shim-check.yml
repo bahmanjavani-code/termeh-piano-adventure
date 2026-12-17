@@ -1,0 +1,52 @@
+name: VEUX shim link check
+on:
+  workflow_dispatch:
+  push:
+    branches: ['ci/veux-trial-01']
+    paths: ['.github/workflows/shim-check.yml', 'shim-no-probe.patch']
+permissions:
+  contents: read
+jobs:
+  link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare isolated shim source
+        run: |
+          set -euo pipefail
+          revision=d5171b400c4a0c0adcdb644a5712d0582ea95304
+          git init -q port
+          git -C port fetch --depth 1 https://github.com/NMattyy/IOS-veux.git "$revision"
+          git -C port checkout -q FETCH_HEAD
+          test "$(git -C port rev-parse HEAD)" = "$revision"
+          git -C port apply ../shim-no-probe.patch
+          sudo apt-get update -qq
+          sudo apt-get install -y gcc-aarch64-linux-gnu
+      - name: Link offline without the UFS probe
+        working-directory: port/shim
+        run: |
+          set -euo pipefail
+          cc=aarch64-linux-gnu-gcc
+          "$cc" -O2 -ffreestanding -nostdlib -fno-pic -mgeneral-regs-only -mstrict-align \
+            -fno-stack-protector -Wall -Wextra -c start.S shim.c console.c mmu.c fdt.c loader.c
+          objects=(shim.o console.o mmu.o fdt.o loader.o)
+          aarch64-linux-gnu-readelf -rW "${objects[@]}" > relocations.txt
+          if grep -F R_AARCH64_ABS64 relocations.txt; then exit 1; fi
+          "$cc" -nostdlib -static -T shim.ld -Wl,--build-id=none -Wl,-N \
+            start.o "${objects[@]}" -o shim.elf
+          aarch64-linux-gnu-readelf -h shim.elf > header.txt
+          grep -F AArch64 header.txt
+          aarch64-linux-gnu-nm shim.elf > symbols.txt
+          grep -w loader_boot symbols.txt
+          if grep -i ufs symbols.txt; then exit 1; fi
+          aarch64-linux-gnu-nm -u shim.elf > undefined.txt
+          test ! -s undefined.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shim-check-report
+          path: port/shim/*.txt
+          retention-days: 7
