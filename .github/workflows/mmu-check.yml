@@ -38,7 +38,7 @@ jobs:
           python3 -m venv env
           env/bin/pip install --only-binary=:all: unicorn==2.1.4
           qemu-system-aarch64 --version
-      - name: Check XNU virtual entry and bootstrap mappings
+      - name: Verify XNU virtual entry, bootstrap mappings and saved registers
         run: |
           set -eo pipefail
           env/bin/python -u mmu_probe.py review.zip port/tools 2>&1 | tee report.txt
