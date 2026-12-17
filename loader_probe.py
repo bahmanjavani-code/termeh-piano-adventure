@@ -20,6 +20,7 @@ PRELUDE = r"""
 #define FB_H 0
 static uint64_t lo, hi, base, limit, jump, args;
 static unsigned char *ram;
+static uintptr_t input;
 static int fdt_chosen_u64(uintptr_t dtb, const char *key, uint64_t *v) {
     if (!strcmp(key, "linux,initrd-start")) *v = lo;
     else if (!strcmp(key, "linux,initrd-end")) *v = hi;
@@ -33,7 +34,9 @@ static uintptr_t host(uint64_t pa, uint64_t n) {
 """
 WRAPPER = r"""
 const char *probe(void *src, size_t len, void *out, size_t size, uint64_t *result) {
-    lo = (uintptr_t)src;
+    /* Synthetic initrd range, independent of the host allocator's VA. */
+    lo = 0x80000000ULL;
+    input = (uintptr_t)src;
     hi = lo + len;
     base = ((struct payload *)src)->phys_base;
     limit = base + size;
@@ -49,6 +52,7 @@ const char *probe(void *src, size_t len, void *out, size_t size, uint64_t *resul
 def instrument(path):
     source = Path(path).read_text()
     edits = {
+        '(const struct payload *)rd_start': '(const struct payload *)input',
         '#include "console.h"': PRELUDE,
         '#include "loader.h"': '',
         '#include "fdt.h"': '',
@@ -58,6 +62,7 @@ def instrument(path):
     uint64_t bytes = (n + 7) & ~7ULL;
     if (!n) return;
     if (src < lo || src > hi || bytes > hi - src || (src & 7)) abort();
+    src = input + (src - lo);
     dst = host(dst, bytes);''',
         'static void zero64(uintptr_t dst, uint64_t n)\n{':
             '''static void zero64(uintptr_t dst, uint64_t n)
