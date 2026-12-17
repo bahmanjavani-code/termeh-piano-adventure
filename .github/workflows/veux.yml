@@ -65,6 +65,35 @@ jobs:
           test -s "$kernel"
           file "$kernel" | grep -i arm64
           shasum -a 256 "$kernel" | tee ../digest.txt
+      - name: Inspect and archive the experimental kernel
+        working-directory: dxb/build/xnu.obj
+        run: |
+          set -euo pipefail
+          kernel=kernel.development.veux
+          out="$GITHUB_WORKSPACE/veux-review"
+          mkdir "$out"
+          cp "$kernel" "$out/"
+          cd "$out"
+          xcrun lipo -verify_arch arm64 "$kernel"
+          xcrun otool -arch arm64 -hv "$kernel" > header.txt
+          xcrun otool -arch arm64 -l "$kernel" > load-commands.txt
+          grep -Eq 'LC_(UNIXTHREAD|MAIN|THREAD)' load-commands.txt
+          {
+            echo "$GITHUB_SHA"
+            xcodebuild -version
+            xcrun --sdk macosx --show-sdk-version
+            git -C "$GITHUB_WORKSPACE/port" rev-parse HEAD
+            git -C "$GITHUB_WORKSPACE/dxb" rev-parse HEAD
+          } > provenance.txt
+          shasum -a 256 "$kernel" > SHA256SUMS
+          shasum -a 256 -c SHA256SUMS
+          echo 'Offline analysis only. Requires an unverified ioslab volume. Do not flash.' > README.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veux-kernel-review
+          path: veux-review/
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         if: always()
         with:
