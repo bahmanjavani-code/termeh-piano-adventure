@@ -9,6 +9,7 @@ permissions:
   actions: read
 jobs:
   volume:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[reuse-hfs-50039902707]')
     runs-on: macos-15
     timeout-minutes: 6
     steps:
@@ -25,6 +26,7 @@ jobs:
           retention-days: 3
   check:
     needs: volume
+    if: ${{ !cancelled() && (needs.volume.result == 'success' || needs.volume.result == 'skipped') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -55,6 +57,13 @@ jobs:
           env/bin/pip install --only-binary=:all: unicorn==2.1.4
           qemu-system-aarch64 --version
       - uses: actions/download-artifact@v4
+        if: needs.volume.result == 'skipped'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50039902707
+          name: empty-hfs
+      - uses: actions/download-artifact@v4
+        if: needs.volume.result == 'success'
         with:
           name: empty-hfs
       - name: Check IOKit, skmem progress and HFS+ root mount return
