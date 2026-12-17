@@ -31,7 +31,12 @@ jobs:
           test "$(git -C port rev-parse HEAD)" = "$revision"
           grep -Fx 0286e5942fff478784bc10608a6f0afbd525c8cc review/provenance.txt
           zip -j review.zip review/SHA256SUMS review/kernel.development.veux
-      - name: Check loader with synthetic initrd placement and remount RAM disk from simulated memory
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install ARM64 emulator
+        run: python3 -m pip install --only-binary=:all: unicorn==2.1.4
+      - name: Trace bounded XNU entry and remount simulated RAM disk
         run: |
           set -euo pipefail
           mkdir sample mounted
