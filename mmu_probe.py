@@ -58,7 +58,7 @@ if $pc != {TARGET+0x24:#x} || $x19 != {args+offset:#x} || $sp != {0x102328000+of
   quit 4
 end
 printf "Virtual PC = 0x%lx SP = 0x%lx boot args = 0x%lx\\n", $pc, $sp, $x19
-dump binary memory saved $sp+0x80 $sp+0xb0
+dump binary memory saved $sp+0x80 $sp+0xc0
 dump binary memory args $x19 $x19+736
 disconnect
 quit
@@ -86,8 +86,12 @@ quit
                 raise ValueError(f"Unexpected translation for {va:#x}")
         if (folder/"args").read_bytes() != memory[args-base:args-base+736]:
             raise ValueError("Virtual boot arguments differ")
-        saved = struct.unpack("<6Q", (folder/"saved").read_bytes())
-        if saved[4] != args or saved[5] != 0 or saved[3] != base:
+        saved = struct.unpack("<8Q", (folder/"saved").read_bytes())
+        # x26..x19. XNU rebases x22/x23 to the Mach-O header before saving.
+        header = saved[3]
+        if not base <= header < entry or memory[header-base:header-base+4] != b"\xcf\xfa\xed\xfe":
+            raise ValueError("Saved x23 does not point at the Mach-O header")
+        if saved[3:] != (header, header+offset, 0, args, TARGET):
             raise ValueError(f"Unexpected stack values: {saved}")
         print("PASS QEMU: bootstrap mappings, virtual execution, saved stack and virtual boot arguments")
 
