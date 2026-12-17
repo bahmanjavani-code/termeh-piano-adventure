@@ -14,10 +14,11 @@ PRELUDE = r"""
 #define con_hex2(...)
 #define con_hex(...)
 #define con_str(...)
-#define FB_BASE 0
-#define FB_STRIDE 0
-#define FB_W 0
-#define FB_H 0
+/* Match pinned shim/console.h. The guest framebuffer lives only in QEMU RAM. */
+#define FB_BASE 0x85200000UL
+#define FB_W 1080
+#define FB_H 2400
+#define FB_STRIDE (FB_W * 4)
 static uint64_t lo, hi, base, limit, jump, args;
 static unsigned char *ram;
 static uintptr_t input;
@@ -116,6 +117,8 @@ def verify(path, blob, volume, address, kernel=None, after_entry=None):
             or ba[108:716] != b"rd=md0".ljust(608, b"\0")
             or struct.unpack_from("<Q", ba, 728) != (capacity,)):
         raise ValueError("Boot arguments mismatch")
+    if struct.unpack_from("<6Q", ba, 40) != (0x85200000, 1, 4320, 1080, 2400, 32):
+        raise ValueError("Framebuffer handoff mismatch")
     disk = mem[address-pa:address-pa+len(volume)]
     if disk != volume:
         raise ValueError("RAM disk mismatch in simulated memory")
