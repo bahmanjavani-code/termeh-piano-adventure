@@ -46,7 +46,7 @@ def check_layout(blob, marker, address):
     print(f"{count} segments, entry PA {physical + entry - base:#x}, boot args {args:#x}")
 
 
-def main(archive, tools):
+def main(archive, tools, *, qemu=False):
     sys.path.insert(0, str(Path(tools).resolve()))
     import adt
     import mkadt
@@ -65,7 +65,7 @@ def main(archive, tools):
         tree = Path(tmp) / "test.adt"
         probe = Path(tmp) / "marker"
         kernel.write_bytes(data)
-        tree.write_bytes(adt.serialize(mkadt.build(highmem=True)))
+        tree.write_bytes(adt.serialize(mkadt.build(highmem=True, qemu=qemu)))
         probe.write_bytes(marker)
         blob, info = mkpayload.build(kernel, tree, "rd=md0", probe)
 
