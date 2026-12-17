@@ -46,7 +46,7 @@ def check_layout(blob, marker, address):
     print(f"{count} segments, entry PA {physical + entry - base:#x}, boot args {args:#x}")
 
 
-def main(archive, tools, *, qemu=False):
+def main(archive, tools, *, qemu=False, disk=None):
     sys.path.insert(0, str(Path(tools).resolve()))
     import adt
     import mkadt
@@ -60,6 +60,10 @@ def main(archive, tools, *, qemu=False):
             raise ValueError("Kernel checksum mismatch")
 
     marker = b"VEUXRAMTEST!" * 4096
+    if disk is not None:
+        marker = Path(disk).read_bytes()
+        if len(marker) != 16777216 or marker[1024:1026] != b"H+" or marker[-1024:-1022] != b"H+":
+            raise ValueError("Expected 16 MiB HFS+ with backup header")
     with tempfile.TemporaryDirectory() as tmp:
         kernel = Path(tmp) / name
         tree = Path(tmp) / "test.adt"
