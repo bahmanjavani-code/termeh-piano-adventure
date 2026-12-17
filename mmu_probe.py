@@ -34,6 +34,17 @@ def diagnostic():
         "GICR_read_completed": 0xfffffe0007ac7aac,
         "pmap_bootstrap": 0xfffffe00074821a0,
         "machine_startup": 0xfffffe00074a8344,
+        "kernel_bootstrap_thread": 0xfffffe0007aff06c,
+        "PE_init_iokit": 0xfffffe0007ac8bc8,
+        "StartIOKitMatching": 0xfffffe00079ef3ac,
+        "bsd_init": 0xfffffe00077aff44,
+        "IOKitBSDInit": 0xfffffe0007a83304,
+        "IOFindBSDRoot": 0xfffffe0007a84200,
+        "mdevadd": 0xfffffe00074ffbdc,
+        "mdevstrategy": 0xfffffe00074fffdc,
+        "vfs_mountroot": 0xfffffe0007556d9c,
+        "hfs_mount": 0xfffffe00077fb0e4,
+        "hfs_MountHFSPlusVolume": 0xfffffe00078010a8,
         "kernel_bootstrap": 0xfffffe000737df40,
     }
     script = "delete breakpoints\n"
@@ -43,7 +54,7 @@ def diagnostic():
 hbreak *0xfffffe0007af4fd0
 hbreak *0xfffffe00074a0200
 hbreak *0xfffffe00074a0000
-hbreak *0xfffffe0007aff06c
+hbreak *0xfffffe00077b0538
 continue
 printf "STOP pc=%#lx lr=%#lx sp=%#lx\\n", $pc, $x30, $sp
 info registers x0 x1 x2 x3 x4 x5 x6 x7 x29
@@ -57,8 +68,8 @@ if $pc == 0xfffffe0007af4f80
   x/s $x0
   x/8gx $sp
 end
-if $pc == 0xfffffe0007aff06c
-  printf "REACHED kernel_bootstrap_thread\\n"
+if $pc == 0xfffffe00077b0538 && ($x0 & 0xffffffff) == 0
+  printf "REACHED vfs_mountroot_return_zero\\n"
 else
   x/6i $x30-12
   quit 5
@@ -118,7 +129,7 @@ quit
                     break
                 time.sleep(0.05)
             subprocess.run(["gdb-multiarch","-nx","-batch","-x","cmd"], cwd=tmp,
-                           check=True, timeout=45)
+                           check=True, timeout=75)
         finally:
             if proc.poll() is None:
                 proc.kill()
@@ -141,6 +152,6 @@ quit
 
 
 if __name__ == "__main__":
-    data, blob, marker, address = ram_probe.main(*sys.argv[1:], qemu=True)
+    data, blob, marker, address = ram_probe.main(*sys.argv[1:3], qemu=True, disk=sys.argv[3])
     loader_probe.verify(Path(sys.argv[2]).resolve().parent/"shim/loader.c",
                         blob, marker, address, data, after_entry=check)
