@@ -8,7 +8,23 @@ permissions:
   contents: read
   actions: read
 jobs:
+  volume:
+    runs-on: macos-15
+    timeout-minutes: 6
+    steps:
+      - name: Create empty HFS+ guest fixture
+        run: |
+          set -eu
+          hdiutil create -size 16m -layout NONE -fs HFS+ -volname VEUXROOT test.dmg
+          dd if=test.dmg of=root.img bs=1048576 count=16
+          shasum -a 256 root.img
+      - uses: actions/upload-artifact@v4
+        with:
+          name: empty-hfs
+          path: root.img
+          retention-days: 3
   check:
+    needs: volume
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -41,9 +57,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: empty-hfs
-          github-token: ${{ github.token }}
-          run-id: 50039902707
-      - name: Trace IOKit and verify the root mount return code
+      - name: Check IOKit, skmem progress and HFS+ root mount return
         run: |
           set -eo pipefail
           env/bin/python -u mmu_probe.py review.zip port/tools root.img 2>&1 | tee report.txt
